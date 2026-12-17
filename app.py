@@ -102,8 +102,8 @@ class ScratchLinearRegression:
 # 1. PAGE CONFIGURATION & THEME STYLING
 # ==============================================================================
 st.set_page_config(
-    page_title="MULTI-MODAL ML PLATFORM",
-    page_icon="🧠",
+    page_title="Showroom Intelligence | Estimation automobile",
+    page_icon="🚘",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -157,9 +157,114 @@ CUSTOM_CSS = """
         color: #e8eef4;
     }
 
+    .sidebar-brand {
+        padding: 14px 12px 18px;
+        margin: 0 0 18px;
+        border-bottom: 1px solid rgba(220, 228, 235, 0.16);
+    }
+
+    .sidebar-brand-mark {
+        display: inline-flex;
+        width: 42px;
+        height: 42px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 13px;
+        border: 1px solid rgba(169, 210, 240, 0.45);
+        border-radius: 12px;
+        background: linear-gradient(145deg, #226da1, #17466c);
+        color: #fff !important;
+        font-size: 1.3rem;
+    }
+
+    .sidebar-brand-name {
+        color: #fff !important;
+        font-size: 1.03rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+    }
+
+    .sidebar-brand-tagline {
+        margin-top: 5px;
+        color: #a9bdcf !important;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+    }
+
     section[data-testid="stSidebar"] [data-testid="stRadio"] label {
         border-radius: 8px;
-        padding: 0.25rem 0.45rem;
+        padding: 0.4rem 0.5rem;
+        margin: 2px 0;
+        transition: background 0.15s ease;
+    }
+
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+        background: rgba(232, 242, 250, 0.09);
+    }
+
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+        background: rgba(55, 131, 187, 0.25);
+        box-shadow: inset 3px 0 #70b7e5;
+    }
+
+    .showroom-intro {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 24px 26px;
+        box-shadow: 0 5px 16px rgba(16, 29, 45, 0.045);
+    }
+
+    .showroom-intro h2 {
+        margin: 0 0 8px;
+        color: var(--ink);
+        font-size: 1.25rem;
+    }
+
+    .showroom-intro p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
+    .showroom-benefits {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 18px 0;
+    }
+
+    .showroom-benefit {
+        padding: 14px 16px;
+        background: #f7f9fb;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+    }
+
+    .showroom-benefit strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 0.91rem;
+    }
+
+    .showroom-benefit span {
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.4;
+    }
+
+    .showroom-disclaimer {
+        margin-top: 14px;
+        padding: 11px 14px;
+        border-left: 3px solid #d59a38;
+        border-radius: 4px;
+        background: #fff8eb;
+        color: #6a542d;
+        font-size: 0.83rem;
+        line-height: 1.5;
     }
 
     [data-testid="stWidgetLabel"] p {
@@ -377,6 +482,9 @@ CUSTOM_CSS = """
         }
         .hero-banner {
             padding: 28px 24px;
+        }
+        .showroom-benefits {
+            grid-template-columns: 1fr;
         }
     }
 </style>
@@ -1061,17 +1169,24 @@ def predict_arabic_sentiment(raw_text: str, arabic_artifacts: dict) -> dict:
 # 4. SIDEBAR NAVIGATION
 # ==============================================================================
 with st.sidebar:
-    st.markdown("### 🧠 MULTI-MODAL ML")
-    st.caption("Integrated Inference Workspace")
-    st.markdown("---")
+    st.markdown(
+        """
+        <div class="sidebar-brand">
+            <div class="sidebar-brand-mark">🚘</div>
+            <div class="sidebar-brand-name">SHOWROOM INTELLIGENCE</div>
+            <div class="sidebar-brand-tagline">Estimation • Décision • IA</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     nav_options = [
-        ("Dashboard", "🏠 Dashboard"),
-        ("Flower Classification", "🌸 Flower Classification"),
-        ("Car Price Prediction", "🚗 Car Price Prediction"),
-        ("Spam Detection", "✉️ Spam Detection"),
-        ("Arabic Sentiment Analysis", "🗣️ Arabic Sentiment Analysis"),
-        ("About", "ℹ️ About"),
+        ("Dashboard", "🏁  Accueil showroom"),
+        ("Car Price Prediction", "🚘  Estimation véhicule"),
+        ("Flower Classification", "📷  Démo vision IA"),
+        ("Spam Detection", "✉️  Démo texte anglais"),
+        ("Arabic Sentiment Analysis", "💬  Démo sentiment arabe"),
+        ("About", "ⓘ  À propos du projet"),
     ]
 
     current_key = st.session_state.active_page
@@ -1091,7 +1206,7 @@ with st.sidebar:
         st.rerun()
 
     st.markdown("---")
-    st.caption("Mode: Live Inference Only (No Retraining)")
+    st.caption("● Démonstration interactive")
 
 
 # ==============================================================================
@@ -1104,31 +1219,58 @@ if page == "Dashboard":
     st.markdown(
         """
         <div class="hero-banner">
-            <div class="hero-eyebrow">Multimodal intelligence • Decision support</div>
-            <h1 class="hero-title">MULTI-MODAL ML PLATFORM</h1>
-            <p class="hero-subtitle">A unified workspace for image, vehicle valuation, and language analytics.</p>
+            <div class="hero-eyebrow">Showroom Intelligence • Outil d’aide à la décision</div>
+            <h1 class="hero-title">Valorisez chaque véhicule avec plus de clarté.</h1>
+            <p class="hero-subtitle">Comparez plusieurs estimations et préparez vos échanges de reprise avec vos clients.</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
+    st.markdown(
+        """
+        <div class="showroom-intro">
+            <h2>Une estimation pensée pour le quotidien d’un showroom</h2>
+            <p>
+                Renseignez les caractéristiques d’un véhicule pour obtenir une estimation indicative
+                et comparer les résultats de plusieurs modèles dans une seule interface.
+            </p>
+            <div class="showroom-benefits">
+                <div class="showroom-benefit"><strong>🚘 Saisie guidée</strong><span>Marque, modèle, kilométrage et caractéristiques du véhicule.</span></div>
+                <div class="showroom-benefit"><strong>📊 Comparaison claire</strong><span>Trois modèles présentés côte à côte pour éclairer l’analyse.</span></div>
+                <div class="showroom-benefit"><strong>🤝 Appui à l’échange client</strong><span>Un point de départ pour discuter d’une reprise ou d’un prix de vente.</span></div>
+            </div>
+            <div class="showroom-disclaimer">
+                Démonstration basée sur un jeu de données indien, avec des montants en Lakhs ₹.
+                Les estimations sont indicatives et ne remplacent ni l’inspection du véhicule ni une
+                calibration sur les données et le marché de votre showroom.
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    if st.button("Ouvrir l’estimation véhicule  →", key="btn_dash_car_primary", type="primary", width="stretch"):
+        navigate_to("Car Price Prediction")
+        st.rerun()
+
+    st.markdown("#### Autres démonstrations IA")
     col1, col2 = st.columns(2)
 
     with col1:
         st.markdown(
             """
             <div class="dash-card">
-                <span class="card-badge">Image • 3 Models</span>
-                <h3 class="card-title">🌸 Flower Image Classification</h3>
+                <span class="card-badge">Vision par ordinateur</span>
+                <h3 class="card-title">📷 Classification d’images</h3>
                 <p class="card-desc">
-                    Upload a flower image to run center-cropped HSV &amp; RGB color histogram extraction,
-                    scaling, and PCA projections across KNN, Logistic Regression, and K-Means clustering.
+                    Chargez une image de fleur pour la comparer à plusieurs modèles de classification
+                    et de regroupement d’images.
                 </p>
             </div>
             """,
             unsafe_allow_html=True,
         )
-        if st.button("Open Flower Classification →", key="btn_dash_flower", width="stretch"):
+        if st.button("Découvrir la démo vision →", key="btn_dash_flower", width="stretch"):
             navigate_to("Flower Classification")
             st.rerun()
 
@@ -1137,17 +1279,16 @@ if page == "Dashboard":
         st.markdown(
             """
             <div class="dash-card">
-                <span class="card-badge">English NLP • 2 Models</span>
-                <h3 class="card-title">✉️ English Spam Detection</h3>
+                <span class="card-badge">Traitement du langage</span>
+                <h3 class="card-title">✉️ Détection de messages indésirables</h3>
                 <p class="card-desc">
-                    Paste an English message to normalize semantic tokens (URLs, money, dates, phone numbers),
-                    transform via TF-IDF, and compare Linear SVM against Logistic Regression.
+                    Analysez un message en anglais et comparez les résultats de plusieurs modèles de traitement du texte.
                 </p>
             </div>
             """,
             unsafe_allow_html=True,
         )
-        if st.button("Open Spam Detection →", key="btn_dash_spam", width="stretch"):
+        if st.button("Découvrir la démo texte →", key="btn_dash_spam", width="stretch"):
             navigate_to("Spam Detection")
             st.rerun()
 
@@ -1155,36 +1296,16 @@ if page == "Dashboard":
         st.markdown(
             """
             <div class="dash-card">
-                <span class="card-badge">Numeric Regression • 3 Models</span>
-                <h3 class="card-title">🚗 Car Price Prediction</h3>
+                <span class="card-badge">Analyse de texte multilingue</span>
+                <h3 class="card-title">💬 Analyse de sentiment arabe</h3>
                 <p class="card-desc">
-                    Enter vehicle attributes for target encoding, polynomial features (where applicable), and
-                    scaling to compare KNN Regressor, Scratch Linear Regression, and scikit-learn Linear Regression.
+                    Évaluez le sentiment d’un avis rédigé en arabe grâce à une interface adaptée à l’écriture de droite à gauche.
                 </p>
             </div>
             """,
             unsafe_allow_html=True,
         )
-        if st.button("Open Car Price Prediction →", key="btn_dash_car", width="stretch"):
-            navigate_to("Car Price Prediction")
-            st.rerun()
-
-        st.write("")
-
-        st.markdown(
-            """
-            <div class="dash-card">
-                <span class="card-badge">Arabic NLP • Linear SVM</span>
-                <h3 class="card-title">🗣️ Arabic Sentiment Analysis</h3>
-                <p class="card-desc">
-                    Evaluate Arabic product review text with RTL support, Arabic spelling normalization,
-                    negation preservation, and TF-IDF + Linear SVM sentiment classification.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        if st.button("Open Arabic Sentiment Analysis →", key="btn_dash_arabic", width="stretch"):
+        if st.button("Découvrir l’analyse de sentiment →", key="btn_dash_arabic", width="stretch"):
             navigate_to("Arabic Sentiment Analysis")
             st.rerun()
 
@@ -1347,9 +1468,10 @@ elif page == "Car Price Prediction":
     st.markdown(
         """
         <div class="section-header">
-            <h2 style="margin:0;">🚗 Car Price Prediction</h2>
-            <p style="margin:4px 0 0 0; color:#94a3b8;">
-                Compare KNN Regressor, Scratch Linear Regression, and scikit-learn Linear Regression (target predicted in Lakhs; inverted via expm1).
+            <h2 style="margin:0;">🚘 Estimation véhicule</h2>
+            <p style="margin:4px 0 0 0; color:#627285;">
+                Complétez les informations du véhicule pour comparer les estimations de trois modèles.
+                Démonstration basée sur des données indiennes ; montants exprimés en Lakhs ₹.
             </p>
         </div>
         """,
@@ -1369,24 +1491,25 @@ elif page == "Car Price Prediction":
     trans_opts = meta.get("transmission_options") or ["Manual", "Automatic"]
     owner_opts = meta.get("owner_options") or ["First", "Second", "Third", "Fourth & Above"]
 
+    st.markdown("#### Informations du véhicule")
     with st.form("car_price_form"):
         c1, c2, c3 = st.columns(3)
         with c1:
-            brand = st.selectbox("Brand", options=brand_opts)
-            model_val = st.selectbox("Model", options=model_opts)
-            location = st.selectbox("Location", options=loc_opts)
-            year = st.number_input("Year", min_value=1990, max_value=max_year, value=min(2015, max_year), step=1)
+            brand = st.selectbox("Marque", options=brand_opts)
+            model_val = st.selectbox("Modèle", options=model_opts)
+            location = st.selectbox("Ville / marché", options=loc_opts)
+            year = st.number_input("Année", min_value=1990, max_value=max_year, value=min(2015, max_year), step=1)
         with c2:
-            km_driven = st.number_input("Kilometers_Driven", min_value=0, max_value=10000000, value=45000, step=1000)
-            fuel_type = st.selectbox("Fuel_Type", options=fuel_opts)
+            km_driven = st.number_input("Kilométrage (km)", min_value=0, max_value=10000000, value=45000, step=1000)
+            fuel_type = st.selectbox("Carburant", options=fuel_opts)
             transmission = st.selectbox("Transmission", options=trans_opts)
-            owner_type = st.selectbox("Owner_Type", options=owner_opts)
+            owner_type = st.selectbox("Nombre de propriétaires", options=owner_opts)
         with c3:
-            mileage = st.number_input("Mileage (kmpl / km/kg)", min_value=0.1, max_value=60.0, value=18.5, step=0.1, format="%.2f")
-            engine = st.number_input("Engine (CC)", min_value=200.0, max_value=8000.0, value=1498.0, step=10.0, format="%.1f")
-            power = st.number_input("Power (bhp)", min_value=10.0, max_value=1000.0, value=110.0, step=1.0, format="%.2f")
+            mileage = st.number_input("Consommation (km/l ou km/kg)", min_value=0.1, max_value=60.0, value=18.5, step=0.1, format="%.2f")
+            engine = st.number_input("Cylindrée (cc)", min_value=200.0, max_value=8000.0, value=1498.0, step=10.0, format="%.1f")
+            power = st.number_input("Puissance (ch)", min_value=10.0, max_value=1000.0, value=110.0, step=1.0, format="%.2f")
 
-        submitted = st.form_submit_button("Predict Car Price Across All Models", width="stretch")
+        submitted = st.form_submit_button("Comparer les estimations", width="stretch")
 
     if submitted:
         user_payload = {
@@ -1424,7 +1547,7 @@ elif page == "Car Price Prediction":
                         <div class="result-card">
                             <div class="result-model-name">{m_info['title']}</div>
                             <div class="result-value">₹ {price_val:,.2f} Lakhs</div>
-                            <div class="result-meta">Input features: {m_info['input_dims']} • Log1p pred: {m_info['log_pred']:.4f}</div>
+                            <div class="result-meta">Estimation indicative • modèle de démonstration</div>
                         </div>
                         """,
                         unsafe_allow_html=True,
@@ -1437,8 +1560,9 @@ elif page == "Car Price Prediction":
             st.markdown(
                 f"""
                 <div class="info-callout">
-                    <b>Model Price Spread:</b> Minimum prediction is <b>₹ {min(chart_prices):,.2f} Lakhs</b> and
-                    maximum prediction is <b>₹ {max(chart_prices):,.2f} Lakhs</b> (spread: <b>₹ {spread:,.2f} Lakhs</b>).
+                    <b>Écart entre les modèles :</b> estimation basse <b>₹ {min(chart_prices):,.2f} Lakhs</b>,
+                    estimation haute <b>₹ {max(chart_prices):,.2f} Lakhs</b>
+                    (écart : <b>₹ {spread:,.2f} Lakhs</b>).
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -1457,9 +1581,9 @@ elif page == "Car Price Prediction":
             )
             max_y = max(chart_prices) * 1.18 if max(chart_prices) > 0 else 10.0
             fig_car.update_layout(
-                title="Predicted Car Price Comparison (Lakhs)",
-                xaxis_title="Regression Model",
-                yaxis_title="Predicted Price (Lakhs)",
+                title="Comparaison des estimations (₹ Lakhs)",
+                xaxis_title="Modèle d’estimation",
+                yaxis_title="Prix estimé (₹ Lakhs)",
                 yaxis=dict(range=[0, max_y]),
                 template="plotly_white",
                 paper_bgcolor="#ffffff",
