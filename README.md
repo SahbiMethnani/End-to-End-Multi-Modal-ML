@@ -53,7 +53,23 @@ Si PowerShell bloque l’activation de l’environnement, utilisez directement s
 ## Organisation des fichiers
 
 ```text
-app.py                              # Application Streamlit
+app.py                              # Point d’entrée Streamlit et sélection de page
+showroom_app/
+  config.py                         # Chemins des modèles et thème visuel
+  components/
+    navigation.py                   # Barre latérale et navigation
+  pages/
+    dashboard.py                    # Accueil showroom
+    vehicle_estimation.py           # Estimation automobile
+    flower_classification.py        # Classification d’images
+    spam_detection.py               # Détection de spam anglais
+    arabic_sentiment.py             # Analyse de sentiment arabe
+    about.py                        # Informations sur le projet
+  utils/
+    artifacts.py                    # Chargement et vérification des modèles
+    image.py                        # Prétraitement et prédiction d’images
+    vehicle.py                      # Prétraitement et estimation automobile
+    text.py                         # Prétraitement et analyse de textes
 model_artifact_hashes.json          # Empreintes des modèles vérifiées au chargement
 Models_Numeric/saved_models/        # Modèles d’estimation de prix automobile
 Models_image/modelsssssssssss/      # Modèles et traitements pour les images
@@ -68,6 +84,14 @@ README.md                           # Documentation
 ```
 
 Les notebooks servent à consulter les travaux d’exploration et d’expérimentation. L’application principale se lance avec `streamlit run app.py`.
+
+### Où modifier le code ?
+
+- Pour ajouter ou modifier un écran, travaillez dans le fichier correspondant sous `showroom_app/pages/`.
+- Pour changer la navigation ou la barre latérale, utilisez `showroom_app/components/navigation.py`.
+- Pour modifier le chargement des modèles, le prétraitement ou les prédictions, utilisez le module correspondant sous `showroom_app/utils/`.
+- Pour modifier les chemins des modèles ou le thème général, utilisez `showroom_app/config.py`.
+- `app.py` reste volontairement court : il configure Streamlit et affiche la page sélectionnée.
 
 ## À noter avant un déploiement
 
