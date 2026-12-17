@@ -14,7 +14,6 @@ from showroom_app.pages import (
     vehicle_estimation,
 )
 
-# Legacy joblib artifacts refer to this class through __main__.
 setattr(__main__, "ScratchLinearRegression", ScratchLinearRegression)
 
 st.set_page_config(
