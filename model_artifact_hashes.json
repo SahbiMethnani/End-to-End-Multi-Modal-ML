@@ -1,0 +1,19 @@
+﻿{
+    "Models_image/modelsssssssssss/pca.joblib":  "e0faa210fc04fbdb2fe21528af1040cf455e04bc6fd391c3d923d87f7b679470",
+    "Models_Numeric/saved_models/lr_sklearn_model.joblib":  "dd932a50ba680faaad11c9ffcd7b6ca1ab2d3143326659043f0343c3d65e5bc7",
+    "Models_image/modelsssssssssss/scaler.joblib":  "dcad35bf44d33b584a6fe7e6ed6a2580bb1e48d5c3b55ee2fc51d365a7b1ffa9",
+    "Models_Numeric/saved_models/knn_sklearn_model.joblib":  "aa8a123353faa10321620e8fa5e7c518f4f88d17da0914bd7e1ae00b1a7e7aad",
+    "Models_image/modelsssssssssss/knn_best.joblib":  "4bda92a0eabf175bb01835a2a3fe806127fc352d0aee228bb7579b5a294d0b87",
+    "Model_Text/models_arabic_sentiment/linear_svm.joblib":  "c542bb7e678e1c739d75ebda747949c0949312ee7772ed528721ec6b9d1148ef",
+    "Models_image/modelsssssssssss/pca_knn.joblib":  "2330b09f3142b2965a9c0d3e5072963df0811cdb87d894674dc56a7ce3a3e271",
+    "Models_image/modelsssssssssss/config.joblib":  "ff4c2cf265baf87787483460aed6600206a90ed86fa04481fb6c520bc8718e05",
+    "Model_Text/models/linear_svm_best.joblib":  "19c275ab7ba2c970a3dbab4b929727ddc1c0a22ffa95639d0cf0d69c6cfe1018",
+    "Models_Numeric/saved_models/lr_scratch_model.joblib":  "0dcb47ec3a50f5c2a473bbeba2566e6335a7d7fb6afa8e050281ee254e1be8ad",
+    "Models_image/modelsssssssssss/flower_models.joblib":  "20cad7b149f86cc16448284937acc2b9f9f640606f1e1712abd59f6eff63bd42",
+    "Models_image/modelsssssssssss/logistic_regression_best.joblib":  "82e26a766b1b6bba1574ca3db4c3f776930c249c4285ac32ba8f0061c232faa5",
+    "Model_Text/models/tfidf_vectorizer.joblib":  "ed69720ceccd6a92a370ccff6ce05c31c5f687a77f4a7995c0ee1b7ae49ef709",
+    "Model_Text/models/logistic_regression_best.joblib":  "272076f6a5dd1dd4042573fa3c6f3d9fff4b205201e87e066262366202323974",
+    "Models_image/modelsssssssssss/kmeans_best.joblib":  "3a3c214f6c1af282d498ce7cfa6decea586eb8ccb0a08888ac379df89335f845",
+    "Model_Text/models_arabic_sentiment/tfidf_vectorizer.joblib":  "2a9b4a354b8d47033a3af6707d27aeceb2dc06b239853d27aa73779ffc5ca954",
+    "Models_image/modelsssssssssss/pca_kmeans.joblib":  "40a92d72d44e66a0e899b31a8a5961c6942b64a5bd123d51c5cec460dac01a62"
+}
